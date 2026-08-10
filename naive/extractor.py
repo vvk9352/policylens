@@ -1,10 +1,17 @@
 from pypdf import PdfReader
 
 reader = PdfReader("data/icici-healthbooster.pdf")
-page_number=0
-page = reader.pages[page_number]
-extracted_text = page.extract_text()
+extracted_pages = []
+
+for idx, page in enumerate(reader.pages):
+    extracted_page = page.extract_text()
+    extracted_pages.append(
+        {
+            "page": idx,
+            "text": extracted_page      
+        }
+    )
 
 
 if __name__ == "__main__":
-    print(extracted_text)
+    print(len(extracted_pages))
