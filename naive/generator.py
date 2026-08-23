@@ -23,7 +23,7 @@ def generate_prompt(context, question):
 def generate_response(messages):
     chat_completion = client.chat.completions.create(
     messages=messages,
-    model="llama-3.3-70b-versatile",
+    model="openai/gpt-oss-120b",
     )
     return chat_completion.choices[0].message.content
 
